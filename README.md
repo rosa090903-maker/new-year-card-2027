@@ -5,7 +5,8 @@ A horse drawn in points of light bursts into a firework, becomes a goat, and lea
 
 **보기 / View:** https://rosa090903-maker.github.io/new-year-card-2027/
 
-- 검정 글자로 보내기 / Black lettering: `?ink=black`
-- 화면을 누르면 불꽃이 터집니다 / Tap for fireworks
+- 검은 배경에 빨간 글씨로 보내기 / Black with red lettering: `?ink=black`
+- 이름 넣어 보내기 / With a name: 주소 끝에 `#Sion`
+- 소리 / Sound: 음악은 직접 만든 곡, 말발굽은 "Six Horses Galloping By" (CC0, Wikimedia Commons)
 
 Design by Kim Yewon · https://kimyewonworks.com
