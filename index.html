@@ -242,15 +242,17 @@ const auto=()=>{while(true){const at=[BURST+.45,BURST+.85,LAND][next]??DONE+1.5+
   else if(next===2){const g=goatAt(LAND);fire(g[0]-20*g[2],g[1]-GM.y[Math.round((LAND-BURST-GM.T0)*GM.FPS)]*g[2]+.03,at,.3)}      // 착지 불티
   else fire(home[0]+(rnd()<.6?-1:.5)*(.55+.25*rnd())*home[2],home[1]+(.7+.25*rnd())*home[2],at,.13+.08*rnd());next++}};
 const draw=()=>{
+
   Q.use();gl.uniform2f(Q.u('uR'),W,H);gl.uniform2f(Q.u('uE'),...E);{const h=t<BURST?horseAt(t):goatAt(t);t<BURST?gl.uniform3f(Q.u('uGlow'),h[0],h[1],Math.max(.16,h[2]*1.05)):gl.uniform3f(Q.u('uGlow'),h[0],h[1],1)}gl.uniform1f(Q.u('uT'),t);gl.uniform1i(Q.u('uVel'),2);gl.drawArrays(gl.TRIANGLES,0,3);
   P.use();gl.uniform1f(P.u('uT'),t);gl.uniform1f(P.u('uPx'),su*dpr);gl.uniform2f(P.u('uE'),...E);gl.uniform4fv(P.u('uShell'),shells);gl.uniform1i(P.u('uHorse'),0);gl.uniform1i(P.u('uGoat'),1);
   const pass=(m,n,ink,lag)=>{gl.uniform1i(P.u('uMode'),m);gl.uniform1f(P.u('uInk'),ink);gl.uniform1f(P.u('uLag'),lag);if(!m)gl.uniform4f(P.u('uGp'),...goatAt(t-lag));gl.drawArrays(gl.POINTS,0,n)};
   const run=t<BURST,boom=!run&&t<BURST+2.4,mv=!run&&t<DONE+.3;
-  if(run){const A=TW*TH;for(let k=6;k>=0;k--)pass(5,FIELD,0,k*.02);for(let k=5;k>=0;k--)pass(4,A,0,k*.03)}
+  if(run){const A=TW*TH;for(let k=6;k>=0;k--)pass(5,FIELD,0,k*.02);for(let k=low?3:5;k>=0;k--)pass(4,A,0,k*(low?.05:.03))}
   
-  for(let k=10;k>=0;k--){const l=k*.024;if(t<BURST+2.2&&k<6)pass(1,SPARKS,0,l);if(boom)pass(3,SPARKS/2,0,l);if(!run&&(mv||!k))pass(0,NG,0,l);pass(2,SLOTS*PER,0,l)}
+  for(let k=10;k>=0;k--){const l=k*.024;if(t>RISE-1&&t<BURST+2.2&&k<6||t<RUN+2&&k<(low?3:6))pass(1,SPARKS,0,l);if(boom)pass(3,SPARKS/2,0,l);if(!run&&(!k||mv&&k%(low?4:2)===0))pass(0,NG,0,l);pass(2,SLOTS*PER,0,l)}
   document.body.classList.toggle('on',t>LAND+.15);for(const i of['again','ink'])$(i).classList.toggle('on',t>DONE)};
-const loop=n=>{if(!frozen){t+=Math.min((n-last)/1000,.05);last=n;auto();draw()}requestAnimationFrame(loop)};
+let low=matchMedia('(pointer:coarse)').matches,slow=0;                 // 휴대폰이거나 느린 기기면 잔상 수를 줄인다
+const loop=n=>{if(!frozen){const d=n-last;slow=d>21?slow+1:Math.max(0,slow-.5);if(slow>18)low=true;t+=Math.min((n-last)/1000,.05);last=n;auto();draw()}requestAnimationFrame(loop)};
 cv.addEventListener('pointerdown',e=>{if(t>BURST)fire((e.clientX/innerWidth*2-1)*E[0],(1-e.clientY/innerHeight*2)*E[1],t,.35)});
 $('again').onclick=reset;
 self.card={seek(x){frozen=true;reset();t=x;auto();draw()}};   // 특정 시점 보기(영상 추출용)
