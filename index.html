@@ -315,7 +315,7 @@ const size=o=>{const w=o?.w??innerWidth,h=o?.h??innerHeight;vw=w;vh=h;dpr=o?.d??
     T2=[q,m-601*q,b-355*q];K2=[k,w-m-1161*k,b-467*k];G2=[m+lw/2,t0+gy/2,gy/GM.h];const ly=b+20;L=[m,ly,w-2*m,h-ly-94]}
   LR=L;P0=[sx,sy];T1=wide?[K*1.16,sx-1161*K*.16,sy-300*K*.16]:[K,sx,sy];home=[(cx-w/2)/su,(h/2-cy)/su,gh/2.15/su];
   if(!o){const s=document.documentElement.style,M=markAt(w,h);for(const[a,b]of[['--mx',M[0]],['--mw',M[2]],['--my',M[1]],['--lx',L[0]],['--ly',L[1]],['--lw',L[2]]])s.setProperty(a,b+'px');document.body.classList.toggle('wide',wide);
-    const p=$('letter');let f=(wide?Math.min(30,Math.max(14,18.7*K)):17)*(lang==='ko'?.88:1);p.style.maxHeight='none';do{p.style.fontSize=f+'px';p.style.lineHeight=lang==='ko'?1.6:1.3;f-=.5}while(p.scrollHeight>L[3]+2&&f>=12.5);p.style.maxHeight=Math.max(60,L[3])+4+'px'}
+    const p=$('letter');let f=(wide?Math.min(30,Math.max(14,18.7*K)):17)*(lang==='ko'?.88:1);p.style.maxHeight='none';do{p.style.fontSize=f+'px';p.style.lineHeight=lang==='ko'?(f<14?1.48:1.6):1.3;f-=.5}while(p.scrollHeight>L[3]+2&&f>=12.5);p.style.maxHeight=Math.max(60,L[3])+4+'px'}
   gl.disable(gl.BLEND);V.use();gl.uniform2f(V.u('uR'),W,H);gl.uniform1f(V.u('uDpr'),dpr);
   for(const[T,un,g]of[[velTex,2,0],[velTex2,6,1]]){gl.activeTexture(gl.TEXTURE0+un);gl.bindTexture(gl.TEXTURE_2D,T);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,null);near();
     gl.bindFramebuffer(gl.FRAMEBUFFER,velFb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,T,0);gl.bindTexture(gl.TEXTURE_2D,null);gl.uniform1f(V.u('uG'),g);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindTexture(gl.TEXTURE_2D,T)}
